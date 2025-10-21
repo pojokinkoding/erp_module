@@ -6,6 +6,7 @@ import (
 	globalvar "erp-ku/global"
 	"erp-ku/model/response"
 	"erp-ku/repository"
+	"log"
 	"net/http"
 	"os"
 
@@ -42,6 +43,13 @@ func main() {
 			{
 				tokenRoutes.POST("/get", authCont.GenerateToken)
 			}
+		}
+
+		servicePort := os.Getenv("SERVICE_PORT")
+		err := r.Run(":" + servicePort)
+		if err != nil {
+			log.Println("Error Running on Port - " + servicePort)
+			return
 		}
 
 	}
