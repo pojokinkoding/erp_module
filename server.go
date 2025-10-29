@@ -64,7 +64,6 @@ func main() {
 		{
 			userRoutes.GET("/:id", middlewareAuth.RequiredAuthentication(), userCont.GetUser)
 			userRoutes.POST("/register", middlewareAuth.RequiredAuthentication(), userCont.Register)
-			userRoutes.POST("/change-password", middlewareAuth.RequiredAuthentication(), userCont.ChangePassword)
 		}
 
 		servicePort := os.Getenv("SERVICE_PORT")
